@@ -1,0 +1,975 @@
+@charset "UTF-8";
+
+/*
+
+Style   : MobApp CSS - MOBIX
+Palette : Tech clair — blanc, bleu clair, bleu tech (lumineux, moderne)
+
+*/
+
+/* Variables couleurs MOBIX — tech light + gradients */
+:root {
+    --mobix-white: #ffffff;
+    --mobix-tech-blue: #2563eb;
+    --mobix-tech-blue-hover: #3b82f6;
+    --mobix-tech-cyan: #06b6d4;
+    --mobix-tech-violet: #8b5cf6;
+    --mobix-tech-blue-soft: #dbeafe;
+    --mobix-bg-light: #f1f5f9;
+    --mobix-bg-sky: #e0f2fe;
+    --mobix-heading: #1e293b;
+    --mobix-text: #334155;
+    --mobix-text-muted: #64748b;
+    --mobix-border: #e2e8f0;
+    --mobix-tagline: #475569;
+    --mobix-nav-underline: var(--mobix-tech-blue);
+    /* Gradients tech */
+    --gradient-hero: linear-gradient(165deg, #bae6fd 0%, #e0f2fe 40%, #f0f9ff 75%, #fafcff 100%);
+    --gradient-btn: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #06b6d4 100%);
+    --gradient-btn-hover: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+    --gradient-section-sky: linear-gradient(180deg, #dbeafe 0%, #e0f2fe 50%, #eff6ff 100%);
+    --gradient-cta: linear-gradient(135deg, #c7d2fe 0%, #dbeafe 40%, #e0e7ff 70%, #ede9fe 100%);
+    --gradient-icon: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+    --gradient-mesh: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(37, 99, 235, 0.2), transparent 55%),
+                     radial-gradient(ellipse 60% 40% at 100% 60%, rgba(6, 182, 212, 0.12), transparent),
+                     radial-gradient(ellipse 50% 30% at 0% 70%, rgba(139, 92, 246, 0.1), transparent);
+}
+
+/*------------------------
+[TABLE OF CONTENTS]
+    
+1. GLOBAL STYLES
+2. NAVBAR
+3. HERO
+4. TABS
+5. TESTIMONIALS
+6. IMAGE GALLERY
+7. PRICING
+8. CALL TO ACTION
+9. FOOTER
+
+------------------------*/
+
+
+/* GLOBAL
+----------------------*/
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    position: relative;
+    color: var(--mobix-text);
+}
+
+a {
+    color: var(--mobix-tech-blue);
+}
+
+a:hover,
+a:focus {
+    color: var(--mobix-tech-blue-hover);
+}
+
+h1 {
+    font-size: 56px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    margin-bottom: 1.25rem;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 45px;
+    font-weight: 300;
+    color: var(--mobix-heading);
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+}
+
+h3 {
+    color: var(--mobix-heading);
+    font-size: 33px;
+    font-weight: 500;
+}
+
+h4 {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--mobix-heading);
+}
+
+h5 {
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--mobix-heading);
+    margin-bottom: 0.7rem;
+}
+
+p {
+    color: var(--mobix-text);
+}
+
+p.lead {
+    color: var(--mobix-text-muted);
+    margin-bottom: 2rem;
+}
+
+.text-primary {
+    color: var(--mobix-tech-blue) !important;
+}
+
+.light-font {
+    font-weight: 300;
+}
+
+.btn {
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: uppercase;
+    padding: 0.375rem 1.35rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    border-radius: 10px;
+    background: var(--gradient-btn);
+    background-size: 200% 200%;
+    border: 0;
+    font-weight: 500;
+    padding: 0.6rem 1.5rem;
+    font-size: 16px;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    transition: background-position 0.4s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary:not([disabled]):not(.disabled).active,
+.btn-primary:not([disabled]):not(.disabled):active,
+.show>.btn-primary.dropdown-toggle {
+    background: var(--gradient-btn-hover);
+    background-position: 100% 50%;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+}
+
+.btn-light {
+    border-radius: 10px;
+    background: var(--mobix-white);
+    border: 1px solid var(--mobix-border);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--mobix-tech-blue);
+    margin: 0 0.5rem;
+    padding: 0.6rem 1.5rem;
+    line-height: 1.2;
+}
+
+.btn-light:hover {
+    background: var(--mobix-bg-light);
+    color: var(--mobix-tech-blue-hover);
+}
+
+/* Bouton outline (Acheter) — fond clair partout */
+.btn-outline-light,
+.btn-outline-apple {
+    border-radius: 10px;
+    border: 2px solid var(--mobix-tech-blue);
+    background: transparent;
+    color: var(--mobix-tech-blue);
+    font-size: 16px;
+    font-weight: 500;
+    padding: 0.6rem 1.5rem;
+}
+.btn-outline-light:hover,
+.btn-outline-apple:hover {
+    background: var(--gradient-btn);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+
+.hero-cta-buttons,
+.cta-buttons-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+.cta-buttons-inline {
+    justify-content: flex-start;
+}
+
+.btn-group-lg>.btn,
+.btn-lg {
+    padding: 0.8rem 1rem;
+    font-size: 15px;
+}
+
+.light-bg {
+    background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 50%, #f8fafc 100%);
+}
+
+.section {
+    padding: 90px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title small {
+    color: var(--mobix-text-muted);
+}
+
+/* Section fond gradient tech (bleu → cyan) */
+.section-sky {
+    background: var(--gradient-section-sky);
+    color: var(--mobix-heading);
+}
+.section-sky .section-title small {
+    color: var(--mobix-text-muted);
+}
+
+/* Section CTA — gradient tech (bleu → violet doux) */
+.section-dark {
+    background: var(--gradient-cta);
+    color: var(--mobix-heading);
+    padding: 90px 0;
+    position: relative;
+}
+.section-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-mesh);
+    pointer-events: none;
+}
+.section-dark .container {
+    position: relative;
+    z-index: 1;
+}
+.section-dark h2,
+.section-dark h3,
+.section-dark h4,
+.section-dark h5 {
+    color: var(--mobix-heading);
+}
+.section-dark p,
+.section-dark .section-title small,
+.section-dark .tagline,
+.section-dark .blockquote {
+    color: var(--mobix-text);
+}
+.section-dark .text-primary {
+    color: var(--mobix-tech-blue) !important;
+}
+
+.section-title-small {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--mobix-text);
+}
+
+.client-logos-img {
+    max-width: 100%;
+    opacity: 0.85;
+}
+
+@media (max-width:767px) {
+    h1 {
+        font-size: 40px;
+    }
+    h2 {
+        font-size: 30px;
+    }
+}
+
+
+/* NAVBAR
+----------------------*/
+
+/* Logo MOBIX - Navbar (plus grand, bien visible) */
+.brand-logo-nav {
+    max-height: 56px;
+    min-height: 44px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+.brand-logo-nav:hover {
+    opacity: 0.9;
+}
+
+.nav-menu {
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+    background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.9) 100%);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(37, 99, 235, 0.06);
+}
+
+.nav-menu.is-scrolling,
+.nav-menu.menu-is-open {
+    background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(240,249,255,0.95) 100%);
+    box-shadow: 0 2px 20px rgba(37, 99, 235, 0.08);
+}
+
+.nav-menu.is-scrolling {
+    padding: 0;
+}
+
+.navbar-nav .nav-link {
+    position: relative;
+}
+
+@media (min-width: 992px) {
+    .navbar-expand-lg .navbar-nav .nav-link {
+        padding-right: 1rem;
+        padding-left: 1rem;
+        font-size: 14px;
+    }
+    .navbar-nav>.nav-item>.nav-link.active:after {
+        content: "";
+        border-bottom: 2px solid var(--mobix-tech-blue);
+        left: 1rem;
+        right: 1rem;
+        bottom: 5px;
+        height: 1px;
+        position: absolute;
+    }
+}
+
+@media (max-width:991px) {
+    .navbar-nav.is-scrolling {
+        padding-bottom: 1rem;
+    }
+    .navbar-nav .nav-item {
+        text-align: center;
+    }
+}
+
+
+/* HERO
+----------------------*/
+
+/* Hero - Landing produit */
+.hero-product .hero-content {
+    padding: 2rem 0 1.5rem;
+    margin-top: 2rem;
+}
+
+/* Logo MOBIX - Hero (élément principal, bien mis en avant) */
+.hero-brand-logo {
+    max-width: 480px;
+    width: 100%;
+    height: auto;
+    max-height: 180px;
+    object-fit: contain;
+    margin: 0 auto 2rem;
+    display: block;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.06));
+}
+
+.btn-hero-cta {
+    padding: 0.6rem 1.5rem;
+    font-size: 17px;
+}
+
+header {
+    padding: 100px 0 0;
+    text-align: center;
+    color: var(--mobix-heading);
+}
+
+.bg-gradient {
+    background: var(--gradient-hero);
+    position: relative;
+    overflow: hidden;
+}
+.bg-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-mesh);
+    pointer-events: none;
+}
+.bg-gradient .container,
+.bg-gradient .img-holder {
+    position: relative;
+    z-index: 1;
+}
+
+.tagline {
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--mobix-tagline);
+    max-width: 720px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+.img-holder {
+    height: 0;
+    padding-bottom: 36%;
+    overflow: hidden;
+}
+
+/* Hero : conteneur et image MOBIX Pro */
+.img-holder-hero {
+    padding-bottom: 0;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.hero-product-img {
+    max-width: 520px;
+    width: 100%;
+    height: auto;
+    max-height: 460px;
+    object-fit: contain;
+    object-position: center bottom;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 20px 40px rgba(37, 99, 235, 0.15));
+}
+
+/* Section étapes : image MOBIX Pro */
+.steps-product-img {
+    max-width: 340px;
+    width: 100%;
+    height: auto;
+    max-height: 380px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Section "Lancez-vous avec MOBIX" — visuel MOBIX Plus */
+.launch-mobix-plus-img {
+    max-width: 380px;
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    filter: drop-shadow(0 12px 28px rgba(37, 99, 235, 0.1));
+}
+
+@media (min-width: 992px) {
+    .launch-mobix-plus-img {
+        max-width: 420px;
+        max-height: 460px;
+    }
+}
+
+@media (max-width: 767px) {
+    .launch-mobix-plus-img {
+        max-width: 280px;
+        max-height: 320px;
+    }
+}
+
+@media (max-width:1200px) {
+    .img-holder:not(.img-holder-hero) {
+        padding-bottom: 50%;
+    }
+    .hero-product-img {
+        max-width: 440px;
+        max-height: 400px;
+    }
+    .img-holder-hero {
+        min-height: 300px;
+    }
+}
+
+@media (max-width:767px) {
+    .hero-brand-logo {
+        max-width: 320px;
+        max-height: 120px;
+        margin-bottom: 1.5rem;
+    }
+    .brand-logo-nav {
+        max-height: 48px;
+        min-height: 38px;
+    }
+    .tagline {
+        font-size: 17px;
+    }
+    .img-holder:not(.img-holder-hero) {
+        padding-bottom: 100%;
+    }
+    .hero-product-img {
+        max-width: 320px;
+        max-height: 300px;
+    }
+    .img-holder-hero {
+        min-height: 260px;
+    }
+    .steps-product-img {
+        max-width: 260px;
+        max-height: 300px;
+    }
+}
+
+
+/* FEATURES
+----------------------*/
+
+.gradient-fill:before {
+    background: var(--gradient-icon);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.card.features {
+    border: 0;
+    border-radius: 3px;
+    box-shadow: 0px 5px 7px 0px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+@media (max-width:991px) {
+    .card.features {
+        margin-bottom: 2rem;
+    }
+    [class^="col-"]:last-child .card.features {
+        margin-bottom: 0;
+    }
+}
+
+.card.features:before {
+    content: "";
+    position: absolute;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--gradient-icon);
+    top: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.card-text {
+    font-size: 14px;
+}
+
+.card.features:hover {
+    transform: translateY(-3px);
+    -moz-box-shadow: 0px 5px 30px 0px rgba(0, 0, 0, 0.08);
+    -webkit-box-shadow: 0px 5px 30px 0px rgba(0, 0, 0, 0.08);
+    box-shadow: 0px 5px 30px 0px rgba(0, 0, 0, 0.08);
+}
+
+.box-icon {
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.15);
+    padding: 10px;
+    width: 70px;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(145deg, #fff 0%, #f8fafc 100%);
+    border: 1px solid rgba(37, 99, 235, 0.1);
+}
+
+.circle-icon {
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+    padding: 10px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(145deg, #fff 0%, #f8fafc 100%);
+    border: 1px solid rgba(37, 99, 235, 0.1);
+    color: var(--mobix-tech-blue);
+    font-size: 48px;
+    text-align: center;
+    line-height: 80px;
+    font-weight: 300;
+    transition: all 0.3s ease;
+}
+
+@media (max-width:992px) {
+    .circle-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 28px;
+        line-height: 50px;
+    }
+}
+
+.ui-steps li:hover .circle-icon {
+    background: var(--gradient-btn);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+    color: #fff;
+    border-color: transparent;
+}
+
+.ui-steps li {
+    padding: 15px 0;
+}
+
+.ui-steps li:not(:last-child) {
+    border-bottom: 1px solid var(--mobix-border);
+}
+
+.perspective-phone {
+    position: relative;
+    z-index: -1;
+}
+
+/* Section "Découvrez MOBIX" — visuel MOBIX Color (sous le texte, pas au-dessus) */
+.discover-mobix-visual {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 0 0;
+    min-height: 280px;
+    margin-top: 0;
+}
+
+.discover-mobix-content p {
+    max-width: 560px;
+}
+
+.discover-mobix-img {
+    max-width: 540px;
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 16px 32px rgba(37, 99, 235, 0.12));
+}
+
+@media (min-width: 992px) {
+    .discover-mobix-visual {
+        margin-top: 1.5rem;
+        min-height: 320px;
+        padding: 2rem 0 2rem;
+    }
+    .discover-mobix-img {
+        max-width: 620px;
+        max-height: 460px;
+    }
+}
+
+@media (max-width: 767px) {
+    .discover-mobix-visual {
+        min-height: 220px;
+        padding: 2rem 0 0;
+    }
+    .discover-mobix-img {
+        max-width: 340px;
+        max-height: 300px;
+    }
+}
+
+
+/*  TABS
+----------------------*/
+
+.tab-content {
+    border-bottom-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+    background-color: #FFF;
+    box-shadow: 0px 5px 7px 0px rgba(0, 0, 0, 0.04);
+    padding: 3rem;
+}
+
+@media (max-width:992px) {
+    .tab-content {
+        padding: 1.5rem;
+    }
+}
+
+.tab-content p {
+    line-height: 1.8;
+}
+
+.tab-content h2 {
+    margin-bottom: 0.5rem;
+}
+
+.nav-tabs {
+    border-bottom: 0;
+}
+
+.nav-tabs .nav-item .nav-link,
+.nav-tabs .nav-link:focus,
+.nav-tabs .nav-link:hover {
+    padding: 1rem 1rem;
+    border-color: var(--mobix-bg-light) var(--mobix-bg-light) #FFF;
+    font-size: 19px;
+    color: var(--mobix-text);
+    background: var(--mobix-bg-light);
+}
+
+.nav-tabs .nav-link.active {
+    background: #fff;
+    border-top: 3px solid transparent;
+    border-image: linear-gradient(90deg, var(--mobix-tech-blue), var(--mobix-tech-cyan)) 1;
+    border-color: var(--mobix-tech-blue) var(--mobix-bg-light) #fff;
+    color: var(--mobix-heading);
+}
+
+
+/*  TESTIMONIALS
+----------------------*/
+
+.owl-carousel .owl-item img.client-img {
+    width: 110px;
+    margin: 30px auto;
+    border-radius: 50%;
+    box-shadow: 0px 9px 32px 0px rgba(0, 0, 0, 0.07);
+}
+
+.testimonials-single {
+    text-align: center;
+    max-width: 80%;
+    margin: 0 auto;
+}
+
+.blockquote {
+    color: var(--mobix-text);
+    font-weight: 300;
+}
+
+.owl-next.disabled,
+.owl-prev.disabled {
+    opacity: 0.5;
+}
+
+.owl-prev,
+.owl-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.owl-prev {
+    left: 0;
+}
+
+.owl-next {
+    right: 0;
+}
+
+.owl-theme .owl-nav.disabled+.owl-dots {
+    margin-top: 60px;
+}
+
+.owl-theme .owl-dots .owl-dot span {
+    background: var(--mobix-border);
+    width: 35px;
+    height: 8px;
+    border-radius: 10px;
+    transition: all 0.3s ease-in;
+}
+
+.owl-theme .owl-dots .owl-dot:hover span {
+    background: var(--gradient-icon);
+}
+
+.owl-theme .owl-dots .owl-dot.active span {
+    background: var(--gradient-icon);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+
+
+/*  IMAGE GALLERY
+----------------------*/
+
+.img-gallery .owl-item {
+    box-shadow: 0px 9px 32px 0px rgba(0, 0, 0, 0.07);
+    transform: scale(0.8);
+    transition: all 0.3s ease-in;
+}
+
+.img-gallery .owl-item.center {
+    transform: scale(1);
+}
+
+
+/*  PRICING
+----------------------*/
+
+@media (max-width:992px) {
+    .card-deck {
+        -ms-flex-direction: column;
+        flex-direction: column;
+    }
+    .card-deck .card {
+        margin-bottom: 15px;
+    }
+}
+
+.card.pricing {
+    border: 1px solid var(--mobix-border);
+}
+
+.card.pricing.popular {
+    position: relative;
+    border: 1px solid var(--mobix-border);
+    border-top: none;
+    box-shadow: 0 12px 40px rgba(37, 99, 235, 0.12);
+    color: var(--mobix-heading);
+}
+.card.pricing.popular::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: 4px 4px 0 0;
+    background: var(--gradient-btn);
+}
+
+.card.pricing .card-head {
+    text-align: center;
+    padding: 40px 0 20px;
+}
+
+.card.pricing .card-head .price {
+    display: block;
+    font-size: 45px;
+    font-weight: 300;
+    color: var(--mobix-heading);
+}
+
+.card.pricing .card-head .price sub {
+    bottom: 0;
+    font-size: 55%;
+}
+
+.card.pricing .list-group-item {
+    border: 0;
+    text-align: center;
+    color: var(--mobix-text);
+    padding: 1.05rem 1.25rem;
+}
+
+.card.pricing .list-group-item del {
+    color: var(--mobix-border);
+}
+
+.card.pricing .card-body {
+    padding: 1.75rem;
+}
+
+
+/*  CALL TO ACTION
+----------------------*/
+
+/* Logo MOBIX - Call to action (bien visible) */
+.cta-brand-logo {
+    max-width: 280px;
+    max-height: 100px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 2rem;
+    display: block;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.25));
+}
+
+.call-to-action .btn-cta-primary {
+    padding: 0.8rem 2rem;
+    font-size: 15px;
+    margin: 0 0.5rem;
+}
+.call-to-action .btn-cta-secondary {
+    padding: 0.8rem 2rem;
+    font-size: 15px;
+    margin: 0 0.5rem;
+    border-width: 2px;
+}
+
+.call-to-action {
+    text-align: center;
+    color: #FFF;
+    margin: 3rem 0;
+}
+
+.call-to-action .box-icon {
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 5px;
+    transform: scale(0.85);
+    margin-bottom: 2.5rem;
+}
+
+.call-to-action h2 {
+    color: var(--mobix-heading);
+}
+
+.call-to-action .tagline {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--mobix-tagline);
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.btn-light img {
+    margin-right: 0.4rem;
+    vertical-align: text-bottom;
+}
+
+
+/*  FOOTER
+----------------------*/
+
+/* Logo MOBIX - Footer (fond clair = logo noir, bien visible) */
+.footer-brand-logo {
+    max-width: 200px;
+    max-height: 72px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+.social-icons {
+    text-align: right;
+}
+
+.social-icons a {
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    width: 50px;
+    height: 50px;
+    display: inline-block;
+    text-align: center;
+    line-height: 50px;
+    margin: 0 0.3rem;
+    border-radius: 50%;
+    color: var(--mobix-tech-blue);
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    text-decoration: none;
+    color: var(--mobix-tech-blue-hover);
+}
+
+@media (max-width:991px) {
+    .social-icons {
+        text-align: center;
+        margin-top: 2rem;
+    }
+}
