@@ -2,27 +2,188 @@
 <html lang="fr">
 <!--
 Page    : Accueil — MOBIX & SHARX
-Version : 1.0
+Version : 2.0 — Design moderne
 -->
 <head>
-    <title>Accueil — MOBIX & SHARX</title>
+    <title>Accueil — MOBYDICK | MOBIX & SHARX</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Découvrez nos marques : MOBIX téléphones professionnels et SHARX ordinateurs.">
+    <meta name="description" content="Bienvenue chez MOBYDICK. Découvrez nos marques : MOBIX téléphones professionnels et SHARX ordinateurs.">
     <link rel="dns-prefetch" href="//fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css?family=Rubik:300,400,500" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/themify-icons.css">
     <link href="css/style.css" rel="stylesheet">
+    <style>
+        body.page-accueil {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        /* En-tête : fond léger bleu ciel au lieu du blanc plein */
+        body.page-accueil .nav-menu {
+            background: linear-gradient(180deg, rgba(219, 234, 254, 0.98) 0%, rgba(240, 249, 255, 0.96) 100%);
+            box-shadow: 0 1px 0 rgba(37, 99, 235, 0.08);
+        }
+        body.page-accueil .nav-menu.is-scrolling,
+        body.page-accueil .nav-menu.menu-is-open {
+            background: linear-gradient(180deg, rgba(219, 234, 254, 0.99) 0%, rgba(248, 250, 252, 0.98) 100%);
+        }
+        body.page-accueil .navbar-brand-accueil {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--mobix-heading);
+            letter-spacing: -0.02em;
+        }
+        body.page-accueil .navbar-brand-accueil:hover {
+            color: var(--mobix-tech-blue);
+        }
+        .accueil-hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .accueil-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 100% 80% at 50% -20%, rgba(37, 99, 235, 0.12), transparent 50%),
+                radial-gradient(ellipse 80% 50% at 80% 80%, rgba(6, 182, 212, 0.08), transparent 45%),
+                radial-gradient(ellipse 60% 40% at 10% 70%, rgba(139, 92, 246, 0.06), transparent 40%);
+            pointer-events: none;
+        }
+        .accueil-hero .container {
+            position: relative;
+            z-index: 1;
+            padding-top: 0.5rem;
+        }
+        .accueil-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--mobix-tech-blue);
+            margin-bottom: 0.75rem;
+        }
+        .accueil-hero h1 {
+            font-size: clamp(2.25rem, 5vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+        .accueil-hero .lead {
+            font-size: 1.125rem;
+            color: var(--mobix-text-muted);
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 3rem;
+        }
+        .accueil-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+            padding-bottom: 4rem;
+        }
+        .accueil-card {
+            display: block;
+            text-decoration: none !important;
+            color: inherit;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(30, 41, 59, 0.08), 0 1px 3px rgba(0,0,0,0.04);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+        }
+        .accueil-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.12), 0 8px 24px rgba(30, 41, 59, 0.08);
+            border-color: rgba(37, 99, 235, 0.2);
+        }
+        .accueil-card-image {
+            height: 180px;
+            background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+        }
+        .accueil-card-image img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 24px rgba(0,0,0,0.1));
+        }
+        .accueil-card-mobix .accueil-card-image { background: linear-gradient(180deg, #dbeafe 0%, #e0f2fe 100%); }
+        .accueil-card-sharx .accueil-card-image { background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 100%); }
+        .accueil-card-body {
+            padding: 1.75rem 1.5rem;
+            text-align: center;
+        }
+        .accueil-card-body h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--mobix-heading);
+        }
+        .accueil-card-body p {
+            font-size: 0.9375rem;
+            color: var(--mobix-text-muted);
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+        .accueil-card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--mobix-tech-blue);
+            transition: gap 0.25s ease, color 0.2s ease;
+        }
+        .accueil-card:hover .accueil-card-cta {
+            gap: 0.75rem;
+            color: var(--mobix-tech-blue-hover);
+        }
+        .accueil-card-cta .ti-arrow-right {
+            font-size: 0.875rem;
+        }
+        .accueil-footer {
+            margin-top: 5rem;
+            padding-top: 3rem;
+            padding-bottom: 2rem;
+            border-top: 1px solid var(--mobix-border);
+        }
+        .accueil-footer small {
+            color: var(--mobix-text-muted);
+        }
+        .accueil-footer a {
+            color: var(--mobix-text-muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .accueil-footer a:hover {
+            color: var(--mobix-tech-blue);
+        }
+    </style>
 </head>
-<body>
+<body class="page-accueil">
 
     <div class="nav-menu fixed-top">
         <div class="container">
             <div class="row">
                 <div class="col-md-12">
                     <nav class="navbar navbar-expand-lg navbar-light">
-                        <a class="navbar-brand" href="accueil.html"><img src="images/MOBIX%20black-Photoroom.png" class="brand-logo-nav" alt="Accueil"></a>
+                        <a class="navbar-brand navbar-brand-accueil" href="accueil.html">MOBYDICK</a>
                         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
                         <div class="collapse navbar-collapse" id="navbar">
                             <ul class="navbar-nav ml-auto">
@@ -38,41 +199,37 @@ Version : 1.0
         </div>
     </div>
 
-    <header class="bg-gradient hero-product" id="home" style="min-height: 60vh; display: flex; align-items: center;">
+    <header class="bg-gradient hero-product accueil-hero" id="home">
         <div class="container text-center">
-            <h1 class="mb-4">Bienvenue</h1>
-            <p class="tagline mb-5">Choisissez votre marque : téléphones professionnels ou ordinateurs.</p>
-            <div class="row justify-content-center">
-                <div class="col-md-5 col-lg-4 mb-4 mb-md-0">
-                    <a href="index.html" class="text-decoration-none">
-                        <div class="card features h-100 shadow-sm" style="cursor: pointer; transition: transform 0.2s;">
-                            <div class="card-body text-center py-5">
-                                <span class="ti-mobile gradient-fill ti-3x mb-3 d-block"></span>
-                                <h3 class="card-title">MOBIX</h3>
-                                <p class="card-text text-muted">Téléphones professionnels. Performance, fiabilité, accessibilité.</p>
-                                <span class="btn btn-primary mt-3">Voir MOBIX</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-md-5 col-lg-4">
-                    <a href="sharx.html" class="text-decoration-none">
-                        <div class="card features h-100 shadow-sm" style="cursor: pointer; transition: transform 0.2s;">
-                            <div class="card-body text-center py-5">
-                                <span class="ti-desktop gradient-fill ti-3x mb-3 d-block"></span>
-                                <h3 class="card-title">SHARX</h3>
-                                <p class="card-text text-muted">Ordinateurs professionnels. Puissance et durabilité pour vos équipes.</p>
-                                <span class="btn btn-primary mt-3">Voir SHARX</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
+            <h1>Bienvenue chez MOBYDICK</h1>
+            <p class="lead">Choisissez votre univers : téléphones professionnels ou ordinateurs. Performance et fiabilité pour vos équipes.</p>
+            <div class="accueil-cards">
+                <a href="index.html" class="accueil-card accueil-card-mobix">
+                    <div class="accueil-card-image">
+                        <img src="images/Mobix_Pro__1_-removebg-preview.png" alt="MOBIX">
+                    </div>
+                    <div class="accueil-card-body">
+                        <h3>MOBIX</h3>
+                        <p>Téléphones professionnels. Performance, fiabilité et accessibilité pour les organisations.</p>
+                        <span class="accueil-card-cta">Découvrir MOBIX <span class="ti-arrow-right"></span></span>
+                    </div>
+                </a>
+                <a href="sharx.html" class="accueil-card accueil-card-sharx">
+                    <div class="accueil-card-image">
+                        <img src="images/sharx_pc1-removebg-preview.png" alt="SHARX">
+                    </div>
+                    <div class="accueil-card-body">
+                        <h3>SHARX</h3>
+                        <p>Ordinateurs professionnels. Connectivité, autonomie et efficacité pour vos équipes.</p>
+                        <span class="accueil-card-cta">Découvrir SHARX <span class="ti-arrow-right"></span></span>
+                    </div>
+                </a>
             </div>
         </div>
     </header>
 
-    <footer class="my-5 text-center">
-        <p class="mb-2 mt-3"><small>© MOBIX & SHARX. Tous droits réservés.</small></p>
+    <footer class="accueil-footer my-5 text-center">
+        <p class="mb-2"><small>© MOBIX & SHARX. Tous droits réservés.</small></p>
         <small>
             <a href="#" class="m-2">Mentions légales</a>
             <a href="#" class="m-2">Confidentialité</a>
